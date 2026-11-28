@@ -1,0 +1,28 @@
+
+spring:
+  application:
+    name: experiment3
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/experiment3_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jackson:
+    property-naming-strategy: LOWER_CAMEL_CASE
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8081
+
+app:
+  upload-dir: ${UPLOAD_DIR:./uploads}

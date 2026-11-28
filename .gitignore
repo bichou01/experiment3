@@ -1,0 +1,37 @@
+.m2/
+.npm-cache/
+frontend/test-results/
+docs/*.log
+
+# Maven
+.m2/
+**/target/
+
+# Node.js / Vue / Vite
+**/node_modules/
+**/dist/
+**/.vite/
+.npm-cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-secret.properties
+
+# IDE files
+.idea/
+.vscode/
+
+# Testing
+frontend/test-results/
+frontend/playwright-report/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Uploaded product images
+**/uploads/
