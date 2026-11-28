@@ -11,6 +11,8 @@ const error = ref('')
 const search = ref('')
 const selectedCategory = ref('All')
 const sortBy = ref('newest')
+const minPrice = ref('')
+const maxPrice = ref('')
 
 const categories = computed(() => [
   'All',
@@ -33,6 +35,20 @@ const filteredProducts = computed(() => {
   if (selectedCategory.value !== 'All') {
     result = result.filter(
       product => product.category === selectedCategory.value
+    )
+  }
+
+  // Minimum price filter
+  if (minPrice.value !== '') {
+    result = result.filter(
+      product => Number(product.price) >= Number(minPrice.value)
+    )
+  }
+
+  // Maximum price filter
+  if (maxPrice.value !== '') {
+    result = result.filter(
+      product => Number(product.price) <= Number(maxPrice.value)
     )
   }
 
@@ -188,6 +204,29 @@ onMounted(loadProducts)
           />
         </div>
 
+        <!-- Advanced price filters -->
+        <div class="price-filter">
+          <input
+            v-model="minPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Min price ($)"
+            aria-label="Minimum price"
+          />
+
+          <span>—</span>
+
+          <input
+            v-model="maxPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Max price ($)"
+            aria-label="Maximum price"
+          />
+        </div>
+
         <select v-model="sortBy" class="sort-select">
           <option value="newest">Newest first</option>
           <option value="name">Name A–Z</option>
@@ -286,7 +325,14 @@ onMounted(loadProducts)
               </div>
             </div>
 
-            <div class="product-actions"><RouterLink :to="`/products/${product.id}/edit`" class="details-link">Edit</RouterLink>
+            <div class="product-actions">
+              <RouterLink
+                :to="`/products/${product.id}/edit`"
+                class="details-link"
+              >
+                Edit
+              </RouterLink>
+
               <RouterLink
                 :to="`/products/${product.id}`"
                 class="details-link"
@@ -887,6 +933,45 @@ onMounted(loadProducts)
   .collection-footer {
     gap: 12px;
     flex-wrap: wrap;
+  }
+}
+
+/* Advanced price filtering */
+.price-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-filter input {
+  width: 115px;
+  min-width: 0;
+  padding: 13px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fffaf5;
+  color: var(--brown);
+  font-size: 12px;
+  outline: none;
+}
+
+.price-filter input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px #d9794520;
+}
+
+.price-filter span {
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .price-filter {
+    width: 100%;
+  }
+
+  .price-filter input {
+    flex: 1;
+    width: 50%;
   }
 }
 </style>

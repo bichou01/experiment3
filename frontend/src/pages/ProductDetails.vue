@@ -158,7 +158,7 @@ async function remove(){if(!confirm('Delete this product?'))return;try{await del
 
       <footer class="details-footer">
         PRODUCTORA © 2026
-        <span>PRODUCT MANAGEMENT SYSTEM / EXPERIMENT 02</span>
+        <span>PRODUCT MANAGEMENT SYSTEM / EXPERIMENT 03</span>
       </footer>
 
     </template>
