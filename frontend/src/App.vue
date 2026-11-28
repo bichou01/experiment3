@@ -19,7 +19,7 @@ import { RouterLink, RouterView } from 'vue-router'
       <div class="topbar-right">
         <span class="system-status">
           <span class="status-dot"></span>
-          EXPERIMENT 02
+          EXPERIMENT 03
         </span>
         <span class="profile">A</span>
       </div>
@@ -31,7 +31,7 @@ import { RouterLink, RouterView } from 'vue-router'
 
     <footer class="footer">
       <span>PRODUCTORA © 2026</span>
-      <span>PRODUCT MANAGEMENT SYSTEM / EXPERIMENT 02</span>
+      <span>PRODUCT MANAGEMENT SYSTEM / EXPERIMENT 03</span>
     </footer>
   </div>
 </template>
