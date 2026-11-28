@@ -1,3 +1,10 @@
+﻿-- Experiment 3 database initialization
+
+CREATE DATABASE IF NOT EXISTS experiment3_db
+CHARACTER SET utf8mb4;
+
+USE experiment3_db;
+
 CREATE TABLE IF NOT EXISTS products (
     id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
