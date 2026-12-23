@@ -1,27 +1,27 @@
-# Experiment 2 — Productora
+# Experiment 3 — Productora
 
-Product and inventory management for the university Experiment 2. The existing Vue application, MyBatis SQL persistence and `/api/products` contract are retained. Experiment 1 is untouched.
+Product and inventory management for the university Experiment 3. The existing Vue application, MyBatis SQL persistence and `/api/products` contract are retained. This project is separate from Experiment 1.
 
 ## Run in PowerShell
 
-Prerequisites: Java 17, Node.js with npm, MySQL 8 running on localhost:3306. The existing database is `experiment2_db`. The current local datasource configuration remains in `backend/src/main/resources/application.yaml`; override credentials with `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` when needed. Do not publish local credentials.
+Prerequisites: Java 17, Node.js with npm, MySQL 8 running on localhost:3306. The existing database is `experiment3_db`. The datasource is configured in `backend/src/main/resources/application.yaml`; set DB_USERNAME and DB_PASSWORD in PowerShell before startup. Do not publish local credentials.
 
 Backend (first terminal):
 
 ```powershell
-cd D:\Experiments\experiment2\backend
+cd backend  # from experiment folder
 .\mvnw.cmd spring-boot:run
 ```
 
 Frontend (second terminal):
 
 ```powershell
-cd D:\Experiments\experiment2\frontend
+cd frontend  # from experiment folder
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173. API: http://localhost:8081/api. Stop an existing server using its terminal before restarting it. Maven dependencies are cached inside Experiment 2 via `.mvn/maven.config`.
+Open http://localhost:5173. API: http://localhost:8081/api. Stop an existing server using its terminal before restarting it. Maven downloads dependencies into your standard local repository.
 
 ## Features and architecture
 
@@ -39,7 +39,7 @@ Open http://localhost:5173. API: http://localhost:8081/api. Stop an existing ser
 
 The additive upgrade runs at startup only when `image_url` is absent. The equivalent repeatable SQL is [001_product_images.sql](backend/database/001_product_images.sql). No table is dropped and no existing products are deleted. Fresh installations can use [schema.sql](backend/database/schema.sql). The datasource user needs ALTER permission on the first upgrade.
 
-Uploads live in `backend/uploads/` by default (override `UPLOAD_DIR` with a directory inside Experiment 2). The database stores only the URL. The upload endpoint checks size (5 MB), MIME type and JPEG/PNG/WebP signatures and uses UUID filenames. Spring serves files at `/uploads/{filename}`. Back up the database and uploads directory together. Replaced files are retained to avoid deleting photographs referenced elsewhere; unreferenced files may be archived manually.
+Uploads live in `backend/uploads/` by default (override `UPLOAD_DIR` with a directory inside Experiment 3). The database stores only the URL. The upload endpoint checks size (5 MB), MIME type and JPEG/PNG/WebP signatures and uses UUID filenames. Spring serves files at `/uploads/{filename}`. Back up the database and uploads directory together. Replaced files are retained to avoid deleting photographs referenced elsewhere; unreferenced files may be archived manually.
 
 The six original records now have photographs downloaded from Unsplash and stored through the upload endpoint. They illustrate the product types; they are not a claim about exact models. All original names, descriptions, prices, stock, IDs and dates were preserved. `backend/database/attach-photos.cjs` is the one-time attachment utility, run from the project root, and skips existing uploaded URLs.
 
@@ -57,14 +57,14 @@ The six original records now have photographs downloaded from Unsplash and store
 | POST | `/api/uploads` | Multipart `file`; 201 `{imageUrl}` |
 | GET | `/uploads/{filename}` | Stored photograph |
 
-Product JSON fields: `name`, optional `description`, `category`, positive `price` (maximum 8 integer digits, 2 decimal digits), nonnegative integer `stock`, optional `imageUrl`. The server generates `id` and `createdAt`. `imageUrl` accepts HTTP(S) URLs with a host and no credentials or UUID upload paths. Omitted/null image URL on update preserves the existing photograph. External images are loaded by the browser; inaccessible hosts show an unavailable-image message. Invalid input returns 400; oversized multipart requests 413; database failures 503. Field validation returns `{message, errors}`. CORS allows the existing frontend origin `http://localhost:5173`.
+Product JSON fields: `name`, optional `description`, `category`, positive `price` (maximum 8 integer digits, 2 decimal digits), nonnegative integer `stock`, optional `imageUrl`. The server generates `id` and `createdAt`. `imageUrl` accepts HTTP(S) URLs with a host and no credentials or UUID upload paths. Omitted/null image URL on update preserves the existing photograph. External images are loaded by the browser; inaccessible hosts show an unavailable-image message. Invalid input returns 400; oversized multipart requests 413; database failures 503. Field validation returns `{message, errors}`. CORS allows configured frontend origins including localhost:5173 and localhost:4173.
 
 ## Validation and screenshots
 
 ```powershell
-cd D:\Experiments\experiment2\backend
+cd backend  # from experiment folder
 .\mvnw.cmd test
-cd D:\Experiments\experiment2\frontend
+cd frontend  # from experiment folder
 npm run build
 npm exec playwright -- test
 ```
@@ -76,3 +76,15 @@ See [test results](docs/TESTING.md), [browser report](docs/browser-report/index.
 ## Academic demonstration
 
 MySQL connectivity and explicit SQL demonstrate persistence; controller methods demonstrate REST status codes and validation; create/read/update/delete tests demonstrate actual record changes. Axios joins Vue forms and routed details to the backend. Dashboard `price × stock` totals demonstrate inventory calculations. Multipart upload, filesystem resources and a persisted URL demonstrate image management without storing image binaries in the table. The scope remains product and inventory management, without payment, cart or order features.
+
+## Finalization additions
+Set `$env:DB_USERNAME="root"` and `$env:DB_PASSWORD=Read-Host "MySQL password"` before running. Initial database setup: execute backend/database/schema.sql in MySQL Workbench. The new OpenAPI reference is http://localhost:8081/api-docs.html and JSON at /openapi.json. For a separate production-like preview, run `npm ci`, `npm run build`, and `npm run preview -- --port 4173` in frontend; the backend remains on 8081. Configure VITE_API_URL before npm build and app.cors.origins before server startup when changing origins. Verify GET/POST/PUT/DELETE and CORS preflight. New changes require rerunning tests.
+
+## Git collaboration acceptance
+Original Git history and remote configuration are preserved. The new changes are local, uncommitted and not pushed.
+The standalone conflict practice was actually executed locally and logged in docs/merge-conflict-demonstration.txt; clone docs/merge-conflict-demo.bundle to inspect the conflict resolution history:
+```powershell
+git clone docs/merge-conflict-demo.bundle conflict-demo-copy
+git -C conflict-demo-copy log --graph --oneline --all
+```
+Use a feature branch in the real Experiment 3 repository to commit the finalization changes. Inspect git diff first (Windows/Linux line endings may make unchanged lines appear modified). Push that branch, open a PR to main, request a real human code review, resolve any review feedback and verify new CI checks. Do not claim a review until it occurs. AI_CODE_REVIEW.md records the AI review findings.
