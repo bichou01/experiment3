@@ -1,0 +1,30 @@
+Local educational demonstration; not the original GitHub PR or a human review.
+$ git init -b main
+[main (root-commit) ed4e74f] Baseline sorting policy
+ 1 file changed, 1 insertion(+)
+ create mode 100644 inventory-policy.txt
+Switched to a new branch 'feature/change-sort'
+[feature/change-sort 4723fc3] Feature changes sorting policy
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+[main 830b58f] Main changes sorting policy
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git merge feature/change-sort
+Auto-merging inventory-policy.txt
+CONFLICT (content): Merge conflict in inventory-policy.txt
+Automatic merge failed; fix conflicts and then commit the result.
+Merge exit status: 1
+UU inventory-policy.txt
+<<<<<<< HEAD
+Default sorting: name ascending
+=======
+Default sorting: price ascending
+>>>>>>> feature/change-sort
+Resolution: retain a default and make price sorting available.
+[main 4839f63] Resolve sorting policy conflict
+*   4839f63 Resolve sorting policy conflict
+|\  
+| * 4723fc3 Feature changes sorting policy
+* | 830b58f Main changes sorting policy
+|/  
+* ed4e74f Baseline sorting policy

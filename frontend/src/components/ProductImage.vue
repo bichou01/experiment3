@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 const props = defineProps({ product: { type: Object, required: true } })
 const failed = ref(false)
-const src = computed(() => props.product.imageUrl?.startsWith('/uploads/') ? `http://localhost:8081${props.product.imageUrl}` : props.product.imageUrl)
+const src = computed(() => props.product.imageUrl?.startsWith('/uploads/') ? `${(import.meta.env.VITE_API_URL || 'http://localhost:8081/api').replace(/\/api\/?$/, '')}${props.product.imageUrl}` : props.product.imageUrl)
 watch(src, () => { failed.value = false })
 </script>
 <template><img v-if="src && !failed" :src="src" :alt="product.name" @error="failed = true" class="actual-image"><div v-else class="image-missing">{{ failed ? 'Image unavailable' : 'Photograph needed' }}</div></template>
